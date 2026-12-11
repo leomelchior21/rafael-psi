@@ -8,6 +8,7 @@ import './editorial.css';
 import './hero.css';
 import './archive.css';
 import './clinic.css';
+import './onepage.css';
 import { siteUrl } from '@/lib/metadata';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

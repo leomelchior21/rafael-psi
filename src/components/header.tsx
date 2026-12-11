@@ -1,17 +1,10 @@
 'use client';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { EditorialPhoto } from '@/lib/types';
 import { Logo } from './logo';
 import { SearchIcon, Arrow } from './icons';
-export const navigation = [
-  ['Textos', '/textos'],
-  ['Fragmentos', '/fragmentos'],
-  ['Clínica', '/clinica'],
-  ['Sobre', '/sobre'],
-  ['Contato', '/contato'],
-];
+import { navigation } from '@/lib/navigation';
 const subscribeScroll = (callback: () => void) => {
   window.addEventListener('scroll', callback, { passive: true });
   return () => window.removeEventListener('scroll', callback);
@@ -28,7 +21,6 @@ function MenuIcon({ open = false }: { open?: boolean }) {
   );
 }
 export function Header({ logo }: { logo?: EditorialPhoto }) {
-  const pathname = usePathname();
   const scrolled = useSyncExternalStore(subscribeScroll, getScrolled, getServerScrolled);
   const menu = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLDialogElement>(null);
@@ -99,20 +91,12 @@ export function Header({ logo }: { logo?: EditorialPhoto }) {
           <Logo image={logo} />
           <nav aria-label="Navegação principal" className="desktop-nav">
             {navigation.map(([label, href]) => (
-              <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>
+              <Link key={href} href={href}>
                 {label}
               </Link>
             ))}
           </nav>
           <div className="header-controls">
-            <button
-              className="icon-button"
-              aria-label="Buscar no site"
-              onClick={() => open(search.current)}
-            >
-              <SearchIcon />
-            </button>
-            <span className="control-divider" />
             <button
               className="icon-button menu-trigger"
               aria-label="Abrir menu"
@@ -154,16 +138,6 @@ export function Header({ logo }: { logo?: EditorialPhoto }) {
             </Link>
           ))}
         </nav>
-        <button
-          className="text-link menu-search"
-          onClick={() => {
-            menu.current?.close();
-            open(search.current);
-          }}
-        >
-          Buscar no arquivo
-          <SearchIcon />
-        </button>
         <p className="meta">Psicanálise, cidade e palavra.</p>
       </dialog>
       <dialog

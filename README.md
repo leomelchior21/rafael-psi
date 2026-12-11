@@ -2,6 +2,20 @@
 
 Publicação editorial em português, com Next.js App Router, TypeScript e Sanity Studio integrado em `/studio`. A identidade oficial fornecida é preservada; fotografias reais de São Paulo são apresentadas em preto e branco. Todo conteúdo publicado, curadoria e fotografia editorial vêm do Sanity.
 
+## Design atual: onepage
+
+A home é uma página única: hero → Sobre → Clínica → Contato. Textos e Fragmentos estão ocultos por enquanto: `/textos`, `/textos/...` e `/fragmentos` redirecionam para a home, e `/sobre`, `/clinica` e `/contato` levam às seções correspondentes (redirecionamentos temporários em `next.config.ts`). O conteúdo continua no Sanity.
+
+**Para retomar o design anterior (multipáginas)**, ele está guardado no branch `design-multipagina` (e na tag `v1-multipagina`):
+
+```bash
+git checkout design-multipagina      # ver/rodar o design anterior localmente
+# voltar o main inteiro para o design anterior (cria um novo commit, sem apagar histórico):
+git checkout main && git restore --source=design-multipagina -- src next.config.ts && git commit -am "Retoma design multipáginas"
+```
+
+Para só reexibir Textos e Fragmentos na onepage: remova os redirecionamentos em `next.config.ts`, devolva os itens em `src/lib/navigation.ts` e restaure as seções da home a partir do branch.
+
 ## Desenvolvimento
 
 Requisitos: Node.js **22.12+** e npm.

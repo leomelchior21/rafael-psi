@@ -2,13 +2,7 @@ import Link from 'next/link';
 import { Logo } from './logo';
 import type { Settings } from '@/lib/types';
 import { safeHref } from '@/lib/utils';
-const navigation = [
-  ['Textos', '/textos'],
-  ['Fragmentos', '/fragmentos'],
-  ['Clínica', '/clinica'],
-  ['Sobre', '/sobre'],
-  ['Contato', '/contato'],
-];
+import { navigation } from '@/lib/navigation';
 export function Footer({ settings }: { settings: Settings }) {
   return (
     <footer className="site-footer">
